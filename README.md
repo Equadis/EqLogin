@@ -4,12 +4,14 @@ Saved accounts, account switching and auto-login on the OctoWoW 1.12.1 login
 screen.
 
 - Lists accounts you have logged in with. Click to select, double-click to log in.
-  Scroll with the mouse wheel. Each box shows one `*` per password letter, so the
+  Each box shows one `*` per password letter, so the
   password's length is kept unencrypted in `EqLogin.txt`.
 - "Auto-login this character" is ticked per character, one per account. It enters
   that character once after each login. `CustomData\EqLoginTrace.txt` records
   what it did.
-- Remove an account or clear its character from the panel.
+- Each account has two icons: X clears its auto-login character, the trash
+  removes its login details.
+- Keeps four accounts at most.
 - Sort characters with the arrows beside the selected one. The order is kept per realm.
 
 ## Passwords

@@ -6,7 +6,7 @@
 
 local FILE = "EqLogin.txt"          -- Nampower keeps it in <game>\CustomData
 local PREFIX = ":encrypted:"
-local VISIBLE = 4                  -- account boxes on screen
+local MAX = 4                       -- accounts, one box each
 local ENTER_DELAY = 1               -- seconds the character list must hold still
 local TRACE = "EqLoginTrace.txt"    -- what auto-login did last; no passwords
 
@@ -14,7 +14,6 @@ EqLogin = {
 	accounts = {},                  -- { name, secret, character, length }
 	current = nil,                  -- index of the account on screen
 	last = nil,                     -- name of the account last logged in
-	offset = 0,                     -- accounts scrolled past
 	pending = nil,                  -- character to enter once, after a login
 	wait = nil,                     -- seconds left before entering it
 }
@@ -129,23 +128,19 @@ local function Stars(a)
 	return string.rep("*", a.length or 8)
 end
 
-local function MaxOffset()
-	return math.max(0, table.getn(EqLogin.accounts) - VISIBLE)
-end
-
 function EqLogin_Update()
-	local max = MaxOffset()
-	EqLogin.offset = math.max(0, math.min(EqLogin.offset, max))
-	for i = 1, VISIBLE do
+	EqLoginTip:Hide()                   -- its icon may be about to go
+	for i = 1, MAX do
 		local box = "EqLoginAccount" .. i
 		local button = getglobal(box)
-		local at = EqLogin.offset + i
-		local a = EqLogin.accounts[at]
+		local a = EqLogin.accounts[i]
 		if a then
 			getglobal(box .. "User"):SetText(a.name)
 			getglobal(box .. "Pass"):SetText(Stars(a))
+			-- the X is faded when there is no auto-login character to clear
+			getglobal(box .. "Clear"):SetAlpha(a.character and 1 or 0.35)
 			button:SetBackdropColor(0, 0, 0, 0.85)
-			if at == EqLogin.current then
+			if i == EqLogin.current then
 				button:SetBackdropBorderColor(1, 0.82, 0)
 			else
 				button:SetBackdropBorderColor(0.5, 0.5, 0.5)
@@ -155,27 +150,29 @@ function EqLogin_Update()
 			button:Hide()
 		end
 	end
-	EqLogin.drawing = true              -- the bar reports its own moves
-	EqLoginScroll:SetMinMaxValues(0, max)
-	EqLoginScroll:SetValue(EqLogin.offset)
-	EqLogin.drawing = nil
-	if max > 0 then EqLoginScroll:Show() else EqLoginScroll:Hide() end
+	-- the panel closes round the boxes shown: 10 above and below, 4 between
+	local shown = math.min(table.getn(EqLogin.accounts), MAX)
+	if shown > 0 then
+		EqLoginRows:SetHeight(16 + shown * 60)
+		EqLoginRows:Show()
+	else
+		EqLoginRows:Hide()
+	end
 	EqLoginStatus:SetText(Status())
 end
 
-function EqLogin_ScrollTo(offset)
-	offset = math.max(0, math.min(math.floor(offset + 0.5), MaxOffset()))
-	if EqLogin.drawing or offset == EqLogin.offset then return end
-	EqLogin.offset = offset
-	EqLogin_Update()
+function EqLogin_Tip(owner, text)
+	EqLoginTipText:SetText(text)
+	EqLoginTip:SetWidth(EqLoginTipText:GetStringWidth() + 18)
+	EqLoginTip:ClearAllPoints()
+	EqLoginTip:SetPoint("LEFT", owner, "RIGHT", 8, 0)
+	EqLoginTip:Show()
 end
 
 function EqLogin_Select(at)
 	local a = EqLogin.accounts[at]
 	if not a then return end
 	EqLogin.current = at
-	if at <= EqLogin.offset then EqLogin.offset = at - 1 end
-	if at > EqLogin.offset + VISIBLE then EqLogin.offset = at - VISIBLE end
 	-- The client's OnTextChanged forgets the remembered name when the box
 	-- says something else, so the remembered name changes first.
 	if AccountLoginSaveAccountName:GetChecked() then SetSavedAccountName(a.name) end
@@ -186,24 +183,35 @@ function EqLogin_Select(at)
 end
 
 function EqLogin_RowClick(row, login)
-	EqLogin_Select(EqLogin.offset + row)
+	EqLogin_Select(row)
 	if login then AccountLogin_Login() end
 end
 
-function EqLogin_Remove()
-	if not EqLogin.current then return end
-	local a = table.remove(EqLogin.accounts, EqLogin.current)
-	if a and a.name == EqLogin.last then EqLogin.last = nil end
-	EqLogin.current = nil
+-- The trash icon: forget one account. The login fields are only emptied when
+-- they were showing that account.
+function EqLogin_Remove(row)
+	local a = EqLogin.accounts[row]
+	if not a then return end
+	table.remove(EqLogin.accounts, row)
+	if a.name == EqLogin.last then EqLogin.last = nil end
+	local shown = row == EqLogin.current
+	if shown then
+		EqLogin.current = nil
+	elseif EqLogin.current and EqLogin.current > row then
+		EqLogin.current = EqLogin.current - 1
+	end
 	EqLogin_Store()
-	SetSavedAccountName("")
-	AccountLoginAccountEdit:SetText("")
-	AccountLoginPasswordEdit:SetText("")
+	if shown or GetSavedAccountName() == a.name then SetSavedAccountName("") end
+	if shown then
+		AccountLoginAccountEdit:SetText("")
+		AccountLoginPasswordEdit:SetText("")
+	end
 	EqLogin_Update()
 end
 
-function EqLogin_ClearCharacter()
-	local a = EqLogin.current and EqLogin.accounts[EqLogin.current]
+-- The X icon: that account no longer enters a character by itself.
+function EqLogin_ClearCharacter(row)
+	local a = EqLogin.accounts[row]
 	if not a then return end
 	a.character = nil
 	EqLogin_Store()
@@ -249,6 +257,15 @@ function AccountLogin_Login()
 		if name == "" or password == "" then return end
 		-- A name with a tab or newline cannot be kept in the file.
 		if string.find(name, "[\t\r\n]") then return end
+		if not a and table.getn(EqLogin.accounts) >= MAX then
+			-- Full. The login goes ahead; nothing is kept, and the character
+			-- screen must not treat it as the last saved account.
+			EqLogin.current, EqLogin.last, EqLogin.wait = nil, nil, nil
+			EqLogin_Store()
+			EqLogin_Update()
+			EqLoginStatus:SetText("Four accounts are saved.\nRemove one to save another.")
+			return
+		end
 		if not a then
 			a = { name = name }
 			table.insert(EqLogin.accounts, a)

@@ -31,6 +31,9 @@ files = {GLUE + "GlueXML.toc": ("\r\n".join(lines) + "\r\n").encode("latin-1")}
 for name in ("EqLogin.lua", "EqLoginOrder.lua", "EqLogin.xml"):
     with open(os.path.join(ROOT, "src", name), "rb") as f:
         files[GLUE + name] = f.read()
+for name in ("EqLoginClear.tga", "EqLoginTrash.tga"):
+    with open(os.path.join(ROOT, "src", name), "rb") as f:
+        files[GLUE + name] = f.read()
 files["(listfile)"] = "\r\n".join(files).encode("ascii")
 
 os.makedirs(os.path.join(ROOT, "dist"), exist_ok=True)

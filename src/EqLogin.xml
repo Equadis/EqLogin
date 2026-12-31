@@ -1,20 +1,63 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/">
+	<!-- the icons: the game's red button face inside its border, tinted gold -->
+	<Button name="EqLoginIconTemplate" virtual="true">
+		<Size><AbsDimension x="22" y="22"/></Size>
+		<Frames>
+			<Frame name="$parentEdge" setAllPoints="true">
+				<Backdrop edgeFile="Interface\Tooltips\UI-Tooltip-Border">
+					<EdgeSize><AbsValue val="10"/></EdgeSize>
+				</Backdrop>
+				<Scripts><OnLoad>this:SetBackdropBorderColor(1, 0.82, 0);</OnLoad></Scripts>
+			</Frame>
+		</Frames>
+		<NormalTexture file="Interface\Glues\Common\Glue-Panel-Button-Up">
+			<Anchors>
+				<Anchor point="TOPLEFT"><Offset><AbsDimension x="3" y="-3"/></Offset></Anchor>
+				<Anchor point="BOTTOMRIGHT"><Offset><AbsDimension x="-3" y="3"/></Offset></Anchor>
+			</Anchors>
+			<TexCoords left="0.16" right="0.26" top="0.17" bottom="0.52"/>
+		</NormalTexture>
+		<PushedTexture file="Interface\Glues\Common\Glue-Panel-Button-Down">
+			<Anchors>
+				<Anchor point="TOPLEFT"><Offset><AbsDimension x="3" y="-3"/></Offset></Anchor>
+				<Anchor point="BOTTOMRIGHT"><Offset><AbsDimension x="-3" y="3"/></Offset></Anchor>
+			</Anchors>
+			<TexCoords left="0.16" right="0.26" top="0.17" bottom="0.52"/>
+		</PushedTexture>
+		<HighlightTexture file="Interface\Glues\Common\Glue-Panel-Button-Up" alphaMode="ADD">
+			<Anchors>
+				<Anchor point="TOPLEFT"><Offset><AbsDimension x="3" y="-3"/></Offset></Anchor>
+				<Anchor point="BOTTOMRIGHT"><Offset><AbsDimension x="-3" y="3"/></Offset></Anchor>
+			</Anchors>
+			<TexCoords left="0.16" right="0.26" top="0.17" bottom="0.52"/>
+		</HighlightTexture>
+	</Button>
 	<Frame name="EqLoginPanel" parent="AccountLoginUI">
 		<Size><AbsDimension x="250" y="320"/></Size>
 		<Anchors><Anchor point="LEFT"><Offset><AbsDimension x="24" y="0"/></Offset></Anchor></Anchors>
 		<Layers>
 			<Layer level="ARTWORK">
 				<FontString name="EqLoginStatus" inherits="GlueFontRedSmall">
-					<Anchors><Anchor point="BOTTOM" relativeTo="EqLoginPanel" relativePoint="TOP"><Offset><AbsDimension x="0" y="8"/></Offset></Anchor></Anchors>
+					<Anchors><Anchor point="BOTTOM" relativeTo="EqLoginPanel" relativePoint="TOP"><Offset><AbsDimension x="0" y="18"/></Offset></Anchor></Anchors>
 				</FontString>
 			</Layer>
 		</Layers>
 		<Frames>
-			<Frame name="EqLoginRows" setAllPoints="true">
+			<Frame name="EqLoginRows">
+				<Size><AbsDimension x="270" y="256"/></Size>
+				<Anchors><Anchor point="TOPLEFT"><Offset><AbsDimension x="-10" y="10"/></Offset></Anchor></Anchors>
+				<Backdrop bgFile="Interface\Tooltips\UI-Tooltip-Background" edgeFile="Interface\Tooltips\UI-Tooltip-Border" tile="true">
+					<BackgroundInsets><AbsInset left="4" right="4" top="4" bottom="4"/></BackgroundInsets>
+					<TileSize><AbsValue val="16"/></TileSize>
+					<EdgeSize><AbsValue val="16"/></EdgeSize>
+				</Backdrop>
+				<Scripts>
+					<OnLoad>this:SetBackdropColor(0, 0, 0, 1); this:SetBackdropBorderColor(0.75, 0.75, 0.75);</OnLoad>
+				</Scripts>
 				<Frames>
 				<Button name="EqLoginAccount1">
 					<Size><AbsDimension x="250" y="56"/></Size>
-					<Anchors><Anchor point="TOP"/></Anchors>
+					<Anchors><Anchor point="TOP"><Offset><AbsDimension x="0" y="-10"/></Offset></Anchor></Anchors>
 					<Backdrop bgFile="Interface\Tooltips\UI-Tooltip-Background" edgeFile="Interface\Tooltips\UI-Tooltip-Border" tile="true">
 						<BackgroundInsets><AbsInset left="4" right="4" top="4" bottom="4"/></BackgroundInsets>
 						<TileSize><AbsValue val="16"/></TileSize>
@@ -36,6 +79,40 @@
 							</FontString>
 						</Layer>
 					</Layers>
+					<Frames>
+						<Button name="EqLoginAccount1Clear" inherits="EqLoginIconTemplate">
+							<Anchors><Anchor point="TOPRIGHT"><Offset><AbsDimension x="-9" y="-6"/></Offset></Anchor></Anchors>
+							<Layers>
+								<Layer level="OVERLAY">
+									<Texture file="Interface\GlueXML\EqLoginClear">
+										<Size><AbsDimension x="17" y="17"/></Size>
+										<Anchors><Anchor point="CENTER"/></Anchors>
+									</Texture>
+								</Layer>
+							</Layers>
+							<Scripts>
+								<OnClick>EqLogin_ClearCharacter(1);</OnClick>
+								<OnEnter>EqLogin_Tip(this, "Clear character auto-login");</OnEnter>
+								<OnLeave>EqLoginTip:Hide();</OnLeave>
+							</Scripts>
+						</Button>
+						<Button name="EqLoginAccount1Trash" inherits="EqLoginIconTemplate">
+							<Anchors><Anchor point="BOTTOMRIGHT"><Offset><AbsDimension x="-9" y="6"/></Offset></Anchor></Anchors>
+							<Layers>
+								<Layer level="OVERLAY">
+									<Texture file="Interface\GlueXML\EqLoginTrash">
+										<Size><AbsDimension x="17" y="17"/></Size>
+										<Anchors><Anchor point="CENTER"/></Anchors>
+									</Texture>
+								</Layer>
+							</Layers>
+							<Scripts>
+								<OnClick>EqLogin_Remove(1);</OnClick>
+								<OnEnter>EqLogin_Tip(this, "Remove login details");</OnEnter>
+								<OnLeave>EqLoginTip:Hide();</OnLeave>
+							</Scripts>
+						</Button>
+					</Frames>
 					<Scripts>
 						<OnClick>EqLogin_RowClick(1);</OnClick>
 						<OnDoubleClick>EqLogin_RowClick(1, 1);</OnDoubleClick>
@@ -65,6 +142,40 @@
 							</FontString>
 						</Layer>
 					</Layers>
+					<Frames>
+						<Button name="EqLoginAccount2Clear" inherits="EqLoginIconTemplate">
+							<Anchors><Anchor point="TOPRIGHT"><Offset><AbsDimension x="-9" y="-6"/></Offset></Anchor></Anchors>
+							<Layers>
+								<Layer level="OVERLAY">
+									<Texture file="Interface\GlueXML\EqLoginClear">
+										<Size><AbsDimension x="17" y="17"/></Size>
+										<Anchors><Anchor point="CENTER"/></Anchors>
+									</Texture>
+								</Layer>
+							</Layers>
+							<Scripts>
+								<OnClick>EqLogin_ClearCharacter(2);</OnClick>
+								<OnEnter>EqLogin_Tip(this, "Clear character auto-login");</OnEnter>
+								<OnLeave>EqLoginTip:Hide();</OnLeave>
+							</Scripts>
+						</Button>
+						<Button name="EqLoginAccount2Trash" inherits="EqLoginIconTemplate">
+							<Anchors><Anchor point="BOTTOMRIGHT"><Offset><AbsDimension x="-9" y="6"/></Offset></Anchor></Anchors>
+							<Layers>
+								<Layer level="OVERLAY">
+									<Texture file="Interface\GlueXML\EqLoginTrash">
+										<Size><AbsDimension x="17" y="17"/></Size>
+										<Anchors><Anchor point="CENTER"/></Anchors>
+									</Texture>
+								</Layer>
+							</Layers>
+							<Scripts>
+								<OnClick>EqLogin_Remove(2);</OnClick>
+								<OnEnter>EqLogin_Tip(this, "Remove login details");</OnEnter>
+								<OnLeave>EqLoginTip:Hide();</OnLeave>
+							</Scripts>
+						</Button>
+					</Frames>
 					<Scripts>
 						<OnClick>EqLogin_RowClick(2);</OnClick>
 						<OnDoubleClick>EqLogin_RowClick(2, 1);</OnDoubleClick>
@@ -94,6 +205,40 @@
 							</FontString>
 						</Layer>
 					</Layers>
+					<Frames>
+						<Button name="EqLoginAccount3Clear" inherits="EqLoginIconTemplate">
+							<Anchors><Anchor point="TOPRIGHT"><Offset><AbsDimension x="-9" y="-6"/></Offset></Anchor></Anchors>
+							<Layers>
+								<Layer level="OVERLAY">
+									<Texture file="Interface\GlueXML\EqLoginClear">
+										<Size><AbsDimension x="17" y="17"/></Size>
+										<Anchors><Anchor point="CENTER"/></Anchors>
+									</Texture>
+								</Layer>
+							</Layers>
+							<Scripts>
+								<OnClick>EqLogin_ClearCharacter(3);</OnClick>
+								<OnEnter>EqLogin_Tip(this, "Clear character auto-login");</OnEnter>
+								<OnLeave>EqLoginTip:Hide();</OnLeave>
+							</Scripts>
+						</Button>
+						<Button name="EqLoginAccount3Trash" inherits="EqLoginIconTemplate">
+							<Anchors><Anchor point="BOTTOMRIGHT"><Offset><AbsDimension x="-9" y="6"/></Offset></Anchor></Anchors>
+							<Layers>
+								<Layer level="OVERLAY">
+									<Texture file="Interface\GlueXML\EqLoginTrash">
+										<Size><AbsDimension x="17" y="17"/></Size>
+										<Anchors><Anchor point="CENTER"/></Anchors>
+									</Texture>
+								</Layer>
+							</Layers>
+							<Scripts>
+								<OnClick>EqLogin_Remove(3);</OnClick>
+								<OnEnter>EqLogin_Tip(this, "Remove login details");</OnEnter>
+								<OnLeave>EqLoginTip:Hide();</OnLeave>
+							</Scripts>
+						</Button>
+					</Frames>
 					<Scripts>
 						<OnClick>EqLogin_RowClick(3);</OnClick>
 						<OnDoubleClick>EqLogin_RowClick(3, 1);</OnDoubleClick>
@@ -123,37 +268,64 @@
 							</FontString>
 						</Layer>
 					</Layers>
+					<Frames>
+						<Button name="EqLoginAccount4Clear" inherits="EqLoginIconTemplate">
+							<Anchors><Anchor point="TOPRIGHT"><Offset><AbsDimension x="-9" y="-6"/></Offset></Anchor></Anchors>
+							<Layers>
+								<Layer level="OVERLAY">
+									<Texture file="Interface\GlueXML\EqLoginClear">
+										<Size><AbsDimension x="17" y="17"/></Size>
+										<Anchors><Anchor point="CENTER"/></Anchors>
+									</Texture>
+								</Layer>
+							</Layers>
+							<Scripts>
+								<OnClick>EqLogin_ClearCharacter(4);</OnClick>
+								<OnEnter>EqLogin_Tip(this, "Clear character auto-login");</OnEnter>
+								<OnLeave>EqLoginTip:Hide();</OnLeave>
+							</Scripts>
+						</Button>
+						<Button name="EqLoginAccount4Trash" inherits="EqLoginIconTemplate">
+							<Anchors><Anchor point="BOTTOMRIGHT"><Offset><AbsDimension x="-9" y="6"/></Offset></Anchor></Anchors>
+							<Layers>
+								<Layer level="OVERLAY">
+									<Texture file="Interface\GlueXML\EqLoginTrash">
+										<Size><AbsDimension x="17" y="17"/></Size>
+										<Anchors><Anchor point="CENTER"/></Anchors>
+									</Texture>
+								</Layer>
+							</Layers>
+							<Scripts>
+								<OnClick>EqLogin_Remove(4);</OnClick>
+								<OnEnter>EqLogin_Tip(this, "Remove login details");</OnEnter>
+								<OnLeave>EqLoginTip:Hide();</OnLeave>
+							</Scripts>
+						</Button>
+					</Frames>
 					<Scripts>
 						<OnClick>EqLogin_RowClick(4);</OnClick>
 						<OnDoubleClick>EqLogin_RowClick(4, 1);</OnDoubleClick>
 					</Scripts>
 				</Button>
-				<Button name="EqLoginRemove" inherits="GlueButtonSmallTemplate" text="Remove account">
-					<Size><AbsDimension x="220" y="32"/></Size>
-					<Anchors><Anchor point="TOP" relativeTo="EqLoginAccount4" relativePoint="BOTTOM"><Offset><AbsDimension x="0" y="-10"/></Offset></Anchor></Anchors>
-					<Scripts><OnClick>EqLogin_Remove();</OnClick></Scripts>
-				</Button>
-				<Button name="EqLoginClear" inherits="GlueButtonSmallTemplate" text="Clear character">
-					<Size><AbsDimension x="220" y="32"/></Size>
-					<Anchors><Anchor point="TOP" relativeTo="EqLoginRemove" relativePoint="BOTTOM"><Offset><AbsDimension x="0" y="-2"/></Offset></Anchor></Anchors>
-					<Scripts><OnClick>EqLogin_ClearCharacter();</OnClick></Scripts>
-				</Button>
-				<Slider name="EqLoginScroll" orientation="VERTICAL" minValue="0" maxValue="1" defaultValue="0" valueStep="1" hidden="true">
-					<Size><AbsDimension x="16" y="236"/></Size>
-					<Anchors><Anchor point="TOPLEFT" relativeTo="EqLoginAccount1" relativePoint="TOPRIGHT"><Offset><AbsDimension x="4" y="0"/></Offset></Anchor></Anchors>
-					<Layers><Layer level="BACKGROUND"><Texture setAllPoints="true"><Color r="0" g="0" b="0" a="1"/></Texture></Layer></Layers>
-					<ThumbTexture name="EqLoginScrollThumb" file="Interface\Buttons\UI-ScrollBar-Knob">
-						<Size><AbsDimension x="24" y="24"/></Size>
-					</ThumbTexture>
-					<Scripts><OnValueChanged>if EqLogin_ScrollTo then EqLogin_ScrollTo(this:GetValue()); end</OnValueChanged></Scripts>
-				</Slider>
 				</Frames>
-				<Scripts>
-					<OnLoad>this:EnableMouseWheel(1);</OnLoad>
-					<OnMouseWheel>EqLogin_ScrollTo(EqLogin.offset - arg1);</OnMouseWheel>
-				</Scripts>
 			</Frame>
 		</Frames>
+	</Frame>
+	<Frame name="EqLoginTip" parent="AccountLoginUI" frameStrata="TOOLTIP" hidden="true">
+		<Size><AbsDimension x="200" y="28"/></Size>
+		<Backdrop bgFile="Interface\Tooltips\UI-Tooltip-Background" edgeFile="Interface\Tooltips\UI-Tooltip-Border" tile="true">
+			<BackgroundInsets><AbsInset left="4" right="4" top="4" bottom="4"/></BackgroundInsets>
+			<TileSize><AbsValue val="16"/></TileSize>
+			<EdgeSize><AbsValue val="16"/></EdgeSize>
+			<Color r="0" g="0" b="0"/>
+		</Backdrop>
+		<Layers>
+			<Layer level="ARTWORK">
+				<FontString name="EqLoginTipText" inherits="GlueFontHighlightSmall">
+					<Anchors><Anchor point="CENTER"/></Anchors>
+				</FontString>
+			</Layer>
+		</Layers>
 	</Frame>
 	<CheckButton name="EqLoginCharacterCheck" parent="CharacterSelectUI" hidden="true">
 		<Size><AbsDimension x="24" y="24"/></Size>

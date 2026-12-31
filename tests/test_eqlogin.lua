@@ -27,8 +27,12 @@ local function widget()
   function w:SetFocus() end
   function w:SetBackdropColor() end
   function w:SetBackdropBorderColor(r, g) self.gold = g > 0.6 end
-  function w:SetMinMaxValues(_, max) self.max = max end
-  function w:SetValue(v) self.value = v end
+  function w:SetWidth() end
+  function w:SetHeight(h) self.height = h end
+  function w:SetAlpha(a) self.alpha = a end
+  function w:GetStringWidth() return string.len(self.text) * 6 end
+  function w:ClearAllPoints() end
+  function w:SetPoint() end
   return w
 end
 
@@ -37,9 +41,9 @@ local disk, cvar, key, sent, entered, characters
 local function boot()
   wiped = {}
   for _, n in ipairs({ "AccountLoginAccountEdit", "AccountLoginPasswordEdit", "AccountLoginSaveAccountName",
-      "AccountLoginRealmName", "EqLoginStatus", "EqLoginCharacterCheck", "EqLoginScroll" }) do _G[n] = widget() end
+      "AccountLoginRealmName", "EqLoginStatus", "EqLoginCharacterCheck", "EqLoginTip", "EqLoginTipText", "EqLoginRows" }) do _G[n] = widget() end
   for i = 1, 4 do
-    for _, part in ipairs({ "", "User", "Pass" }) do _G["EqLoginAccount" .. i .. part] = widget() end
+    for _, part in ipairs({ "", "User", "Pass", "Clear" }) do _G["EqLoginAccount" .. i .. part] = widget() end
   end
   function GetSavedAccountName() return cvar end
   function SetSavedAccountName(n) cvar = n end
@@ -146,20 +150,50 @@ end
 boot(); entered = {}; EqLogin_RowClick(1, 1); list()
 CharacterSelectButton_OnClick(); EqLogin_OnUpdate(5)
 check(#entered == 0, "clicking a character cancels auto-login")
-EqLogin_ClearCharacter(); boot(); entered = {}; EqLogin_RowClick(1, 1); list(); EqLogin_OnUpdate(5)
+EqLogin_ClearCharacter(1); boot(); entered = {}; EqLogin_RowClick(1, 1); list(); EqLogin_OnUpdate(5)
 check(#entered == 0, "clear character")
-EqLogin_Remove(); boot()
+EqLogin_Remove(1); boot()
 check(#EqLogin.accounts == 0, "remove account")
 
--- more accounts than boxes: scroll
+-- four accounts at most: a fifth logs in and is not kept
 reset("k1"); boot()
-for i = 1, 6 do login("acc" .. i, "test-pass") end
-boot(); EqLogin_ScrollTo(0)
-check(EqLoginScroll.shown and EqLoginScroll.max == 2 and EqLoginAccount1User.text == "acc1", "scroll bar appears")
-EqLogin_ScrollTo(9)
-check(EqLoginAccount1User.text == "acc3" and EqLoginAccount4User.text == "acc6", "scrolls and stops at the end")
-EqLogin_RowClick(1)
-check(AccountLoginAccountEdit.text == "acc3", "a scrolled box picks the account it shows")
+for i = 1, 4 do login("acc" .. i, "test-pass") end
+login("acc5", "test-pass-5")
+check(sent[#sent][2] == "acc5" and #EqLogin.accounts == 4 and not disk:find("acc5", 1, true), "fifth account is not saved")
+check(EqLoginStatus.text:find("Four accounts") ~= nil and EqLogin.current == nil and EqLogin.last == nil,
+      "and the screen says why")
+login("acc2", "test-pass-new")
+check(#EqLogin.accounts == 4 and EqLogin.current == 2, "a saved account still updates when full")
+
+-- an icon acts on its own box, not on the selected one
+boot(); EqLogin_RowClick(3); remember("acc3", "test-pass")
+EqLogin_Remove(1)
+check(EqLogin.current == 2 and EqLoginAccount2User.text == "acc3" and EqLoginAccount2.gold, "selection follows its account")
+check(AccountLoginAccountEdit.text == "acc3" and cvar == "acc3", "removing another account leaves the fields")
+check(EqLoginAccount3User.text == "acc4" and not EqLoginAccount4.shown, "the boxes close up")
+EqLogin_Remove(2)
+check(EqLogin.current == nil and AccountLoginAccountEdit.text == "" and cvar == "", "removing the selected account empties them")
+reset("k1"); disk = "a\t-\tAlpha\t\nb\t-\tBravo\t\n"; boot()
+check(EqLoginAccount1Clear.alpha == 1 and EqLoginAccount2Clear.alpha == 1, "X is solid with a character")
+EqLogin_ClearCharacter(2)
+check(EqLoginAccount1Clear.alpha == 1 and EqLoginAccount2Clear.alpha < 1, "and fades once cleared")
+boot()
+check(EqLogin.accounts[1].character == "Alpha" and EqLogin.accounts[2].character == nil, "X clears only its own account")
+
+-- a file holding more than four keeps them all; the hidden one moves up
+reset("k1"); disk = "a\t-\t\t\nb\t-\t\t\nc\t-\t\t\nd\t-\t\t\ne\t-\t\t\n"; boot()
+EqLogin_Remove(1); boot()
+check(#EqLogin.accounts == 4 and EqLoginAccount4User.text == "e", "nothing is dropped from a longer file")
+
+check(EqLoginRows.shown and EqLoginRows.height == 256, "the panel holds four boxes")
+EqLogin_Tip(EqLoginAccount1, "Remove login details")
+check(EqLoginTip.shown and EqLoginTipText.text == "Remove login details", "tooltip shows")
+EqLogin_Remove(1)
+check(not EqLoginTip.shown, "tooltip does not outlive its box")
+
+reset("k1"); boot()
+check(not EqLoginRows.shown, "no accounts, no panel")
+login("solo", "test-pass"); check(EqLoginRows.shown and EqLoginRows.height == 76, "one box, a short panel")
 
 -- an entry saved before the length was kept
 reset("k1"); disk = "tester\t:encrypted:k1|x\t\n"; boot()
