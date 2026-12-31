@@ -1,0 +1,197 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+	<Frame name="EqLoginPanel" parent="AccountLoginUI">
+		<Size><AbsDimension x="250" y="320"/></Size>
+		<Anchors><Anchor point="LEFT"><Offset><AbsDimension x="24" y="0"/></Offset></Anchor></Anchors>
+		<Layers>
+			<Layer level="ARTWORK">
+				<FontString name="EqLoginStatus" inherits="GlueFontRedSmall">
+					<Anchors><Anchor point="BOTTOM" relativeTo="EqLoginPanel" relativePoint="TOP"><Offset><AbsDimension x="0" y="8"/></Offset></Anchor></Anchors>
+				</FontString>
+			</Layer>
+		</Layers>
+		<Frames>
+			<Frame name="EqLoginRows" setAllPoints="true">
+				<Frames>
+				<Button name="EqLoginAccount1">
+					<Size><AbsDimension x="250" y="56"/></Size>
+					<Anchors><Anchor point="TOP"/></Anchors>
+					<Backdrop bgFile="Interface\Tooltips\UI-Tooltip-Background" edgeFile="Interface\Tooltips\UI-Tooltip-Border" tile="true">
+						<BackgroundInsets><AbsInset left="4" right="4" top="4" bottom="4"/></BackgroundInsets>
+						<TileSize><AbsValue val="16"/></TileSize>
+						<EdgeSize><AbsValue val="16"/></EdgeSize>
+					</Backdrop>
+					<Layers>
+						<Layer level="ARTWORK">
+							<FontString name="EqLoginAccount1UserLabel" inherits="GlueFontHighlight" text="Username:">
+								<Anchors><Anchor point="LEFT" relativePoint="TOPLEFT"><Offset><AbsDimension x="12" y="-17"/></Offset></Anchor></Anchors>
+							</FontString>
+							<FontString name="EqLoginAccount1User" inherits="GlueFontNormal">
+								<Anchors><Anchor point="LEFT" relativeTo="EqLoginAccount1UserLabel" relativePoint="RIGHT"><Offset><AbsDimension x="6" y="0"/></Offset></Anchor></Anchors>
+							</FontString>
+							<FontString name="EqLoginAccount1PassLabel" inherits="GlueFontHighlight" text="Password:">
+								<Anchors><Anchor point="LEFT" relativePoint="TOPLEFT"><Offset><AbsDimension x="12" y="-39"/></Offset></Anchor></Anchors>
+							</FontString>
+							<FontString name="EqLoginAccount1Pass" inherits="GlueFontNormal">
+								<Anchors><Anchor point="LEFT" relativeTo="EqLoginAccount1PassLabel" relativePoint="RIGHT"><Offset><AbsDimension x="6" y="0"/></Offset></Anchor></Anchors>
+							</FontString>
+						</Layer>
+					</Layers>
+					<Scripts>
+						<OnClick>EqLogin_RowClick(1);</OnClick>
+						<OnDoubleClick>EqLogin_RowClick(1, 1);</OnDoubleClick>
+					</Scripts>
+				</Button>
+				<Button name="EqLoginAccount2">
+					<Size><AbsDimension x="250" y="56"/></Size>
+					<Anchors><Anchor point="TOP" relativeTo="EqLoginAccount1" relativePoint="BOTTOM"><Offset><AbsDimension x="0" y="-4"/></Offset></Anchor></Anchors>
+					<Backdrop bgFile="Interface\Tooltips\UI-Tooltip-Background" edgeFile="Interface\Tooltips\UI-Tooltip-Border" tile="true">
+						<BackgroundInsets><AbsInset left="4" right="4" top="4" bottom="4"/></BackgroundInsets>
+						<TileSize><AbsValue val="16"/></TileSize>
+						<EdgeSize><AbsValue val="16"/></EdgeSize>
+					</Backdrop>
+					<Layers>
+						<Layer level="ARTWORK">
+							<FontString name="EqLoginAccount2UserLabel" inherits="GlueFontHighlight" text="Username:">
+								<Anchors><Anchor point="LEFT" relativePoint="TOPLEFT"><Offset><AbsDimension x="12" y="-17"/></Offset></Anchor></Anchors>
+							</FontString>
+							<FontString name="EqLoginAccount2User" inherits="GlueFontNormal">
+								<Anchors><Anchor point="LEFT" relativeTo="EqLoginAccount2UserLabel" relativePoint="RIGHT"><Offset><AbsDimension x="6" y="0"/></Offset></Anchor></Anchors>
+							</FontString>
+							<FontString name="EqLoginAccount2PassLabel" inherits="GlueFontHighlight" text="Password:">
+								<Anchors><Anchor point="LEFT" relativePoint="TOPLEFT"><Offset><AbsDimension x="12" y="-39"/></Offset></Anchor></Anchors>
+							</FontString>
+							<FontString name="EqLoginAccount2Pass" inherits="GlueFontNormal">
+								<Anchors><Anchor point="LEFT" relativeTo="EqLoginAccount2PassLabel" relativePoint="RIGHT"><Offset><AbsDimension x="6" y="0"/></Offset></Anchor></Anchors>
+							</FontString>
+						</Layer>
+					</Layers>
+					<Scripts>
+						<OnClick>EqLogin_RowClick(2);</OnClick>
+						<OnDoubleClick>EqLogin_RowClick(2, 1);</OnDoubleClick>
+					</Scripts>
+				</Button>
+				<Button name="EqLoginAccount3">
+					<Size><AbsDimension x="250" y="56"/></Size>
+					<Anchors><Anchor point="TOP" relativeTo="EqLoginAccount2" relativePoint="BOTTOM"><Offset><AbsDimension x="0" y="-4"/></Offset></Anchor></Anchors>
+					<Backdrop bgFile="Interface\Tooltips\UI-Tooltip-Background" edgeFile="Interface\Tooltips\UI-Tooltip-Border" tile="true">
+						<BackgroundInsets><AbsInset left="4" right="4" top="4" bottom="4"/></BackgroundInsets>
+						<TileSize><AbsValue val="16"/></TileSize>
+						<EdgeSize><AbsValue val="16"/></EdgeSize>
+					</Backdrop>
+					<Layers>
+						<Layer level="ARTWORK">
+							<FontString name="EqLoginAccount3UserLabel" inherits="GlueFontHighlight" text="Username:">
+								<Anchors><Anchor point="LEFT" relativePoint="TOPLEFT"><Offset><AbsDimension x="12" y="-17"/></Offset></Anchor></Anchors>
+							</FontString>
+							<FontString name="EqLoginAccount3User" inherits="GlueFontNormal">
+								<Anchors><Anchor point="LEFT" relativeTo="EqLoginAccount3UserLabel" relativePoint="RIGHT"><Offset><AbsDimension x="6" y="0"/></Offset></Anchor></Anchors>
+							</FontString>
+							<FontString name="EqLoginAccount3PassLabel" inherits="GlueFontHighlight" text="Password:">
+								<Anchors><Anchor point="LEFT" relativePoint="TOPLEFT"><Offset><AbsDimension x="12" y="-39"/></Offset></Anchor></Anchors>
+							</FontString>
+							<FontString name="EqLoginAccount3Pass" inherits="GlueFontNormal">
+								<Anchors><Anchor point="LEFT" relativeTo="EqLoginAccount3PassLabel" relativePoint="RIGHT"><Offset><AbsDimension x="6" y="0"/></Offset></Anchor></Anchors>
+							</FontString>
+						</Layer>
+					</Layers>
+					<Scripts>
+						<OnClick>EqLogin_RowClick(3);</OnClick>
+						<OnDoubleClick>EqLogin_RowClick(3, 1);</OnDoubleClick>
+					</Scripts>
+				</Button>
+				<Button name="EqLoginAccount4">
+					<Size><AbsDimension x="250" y="56"/></Size>
+					<Anchors><Anchor point="TOP" relativeTo="EqLoginAccount3" relativePoint="BOTTOM"><Offset><AbsDimension x="0" y="-4"/></Offset></Anchor></Anchors>
+					<Backdrop bgFile="Interface\Tooltips\UI-Tooltip-Background" edgeFile="Interface\Tooltips\UI-Tooltip-Border" tile="true">
+						<BackgroundInsets><AbsInset left="4" right="4" top="4" bottom="4"/></BackgroundInsets>
+						<TileSize><AbsValue val="16"/></TileSize>
+						<EdgeSize><AbsValue val="16"/></EdgeSize>
+					</Backdrop>
+					<Layers>
+						<Layer level="ARTWORK">
+							<FontString name="EqLoginAccount4UserLabel" inherits="GlueFontHighlight" text="Username:">
+								<Anchors><Anchor point="LEFT" relativePoint="TOPLEFT"><Offset><AbsDimension x="12" y="-17"/></Offset></Anchor></Anchors>
+							</FontString>
+							<FontString name="EqLoginAccount4User" inherits="GlueFontNormal">
+								<Anchors><Anchor point="LEFT" relativeTo="EqLoginAccount4UserLabel" relativePoint="RIGHT"><Offset><AbsDimension x="6" y="0"/></Offset></Anchor></Anchors>
+							</FontString>
+							<FontString name="EqLoginAccount4PassLabel" inherits="GlueFontHighlight" text="Password:">
+								<Anchors><Anchor point="LEFT" relativePoint="TOPLEFT"><Offset><AbsDimension x="12" y="-39"/></Offset></Anchor></Anchors>
+							</FontString>
+							<FontString name="EqLoginAccount4Pass" inherits="GlueFontNormal">
+								<Anchors><Anchor point="LEFT" relativeTo="EqLoginAccount4PassLabel" relativePoint="RIGHT"><Offset><AbsDimension x="6" y="0"/></Offset></Anchor></Anchors>
+							</FontString>
+						</Layer>
+					</Layers>
+					<Scripts>
+						<OnClick>EqLogin_RowClick(4);</OnClick>
+						<OnDoubleClick>EqLogin_RowClick(4, 1);</OnDoubleClick>
+					</Scripts>
+				</Button>
+				<Button name="EqLoginRemove" inherits="GlueButtonSmallTemplate" text="Remove account">
+					<Size><AbsDimension x="220" y="32"/></Size>
+					<Anchors><Anchor point="TOP" relativeTo="EqLoginAccount4" relativePoint="BOTTOM"><Offset><AbsDimension x="0" y="-10"/></Offset></Anchor></Anchors>
+					<Scripts><OnClick>EqLogin_Remove();</OnClick></Scripts>
+				</Button>
+				<Button name="EqLoginClear" inherits="GlueButtonSmallTemplate" text="Clear character">
+					<Size><AbsDimension x="220" y="32"/></Size>
+					<Anchors><Anchor point="TOP" relativeTo="EqLoginRemove" relativePoint="BOTTOM"><Offset><AbsDimension x="0" y="-2"/></Offset></Anchor></Anchors>
+					<Scripts><OnClick>EqLogin_ClearCharacter();</OnClick></Scripts>
+				</Button>
+				<Slider name="EqLoginScroll" orientation="VERTICAL" minValue="0" maxValue="1" defaultValue="0" valueStep="1" hidden="true">
+					<Size><AbsDimension x="16" y="236"/></Size>
+					<Anchors><Anchor point="TOPLEFT" relativeTo="EqLoginAccount1" relativePoint="TOPRIGHT"><Offset><AbsDimension x="4" y="0"/></Offset></Anchor></Anchors>
+					<Layers><Layer level="BACKGROUND"><Texture setAllPoints="true"><Color r="0" g="0" b="0" a="1"/></Texture></Layer></Layers>
+					<ThumbTexture name="EqLoginScrollThumb" file="Interface\Buttons\UI-ScrollBar-Knob">
+						<Size><AbsDimension x="24" y="24"/></Size>
+					</ThumbTexture>
+					<Scripts><OnValueChanged>if EqLogin_ScrollTo then EqLogin_ScrollTo(this:GetValue()); end</OnValueChanged></Scripts>
+				</Slider>
+				</Frames>
+				<Scripts>
+					<OnLoad>this:EnableMouseWheel(1);</OnLoad>
+					<OnMouseWheel>EqLogin_ScrollTo(EqLogin.offset - arg1);</OnMouseWheel>
+				</Scripts>
+			</Frame>
+		</Frames>
+	</Frame>
+	<CheckButton name="EqLoginCharacterCheck" parent="CharacterSelectUI" hidden="true">
+		<Size><AbsDimension x="24" y="24"/></Size>
+		<Anchors><Anchor point="RIGHT" relativeTo="CharSelectEnterWorldButton" relativePoint="LEFT"><Offset><AbsDimension x="-190" y="0"/></Offset></Anchor></Anchors>
+		<Layers>
+			<Layer level="ARTWORK">
+				<FontString inherits="GlueFontNormalSmall" text="Auto-login this character">
+					<Anchors><Anchor point="LEFT"><Offset><AbsDimension x="26" y="0"/></Offset></Anchor></Anchors>
+				</FontString>
+			</Layer>
+		</Layers>
+		<Scripts><OnClick>EqLogin_CharacterChecked();</OnClick></Scripts>
+		<NormalTexture file="Interface\Buttons\UI-CheckBox-Up"/>
+		<PushedTexture file="Interface\Buttons\UI-CheckBox-Down"/>
+		<HighlightTexture file="Interface\Buttons\UI-CheckBox-Highlight" alphaMode="ADD"/>
+		<CheckedTexture file="Interface\Buttons\UI-CheckBox-Check"/>
+	</CheckButton>
+	<!-- last, so every frame it names already exists -->
+	<Button name="EqLoginOrderUp" parent="CharacterSelectCharacterFrame" hidden="true">
+		<Size><AbsDimension x="32" y="32"/></Size>
+		<Scripts><OnClick>EqLoginOrder_Move(-1);</OnClick></Scripts>
+		<NormalTexture file="Interface\Buttons\UI-ScrollBar-ScrollUpButton-Up"/>
+		<PushedTexture file="Interface\Buttons\UI-ScrollBar-ScrollUpButton-Down"/>
+		<DisabledTexture file="Interface\Buttons\UI-ScrollBar-ScrollUpButton-Disabled"/>
+		<HighlightTexture file="Interface\Buttons\UI-ScrollBar-ScrollUpButton-Highlight" alphaMode="ADD"/>
+	</Button>
+	<Button name="EqLoginOrderDown" parent="CharacterSelectCharacterFrame" hidden="true">
+		<Size><AbsDimension x="32" y="32"/></Size>
+		<Scripts><OnClick>EqLoginOrder_Move(1);</OnClick></Scripts>
+		<NormalTexture file="Interface\Buttons\UI-ScrollBar-ScrollDownButton-Up"/>
+		<PushedTexture file="Interface\Buttons\UI-ScrollBar-ScrollDownButton-Down"/>
+		<DisabledTexture file="Interface\Buttons\UI-ScrollBar-ScrollDownButton-Disabled"/>
+		<HighlightTexture file="Interface\Buttons\UI-ScrollBar-ScrollDownButton-Highlight" alphaMode="ADD"/>
+	</Button>
+	<Frame name="EqLoginAutoEnter" parent="CharacterSelectUI">
+		<Scripts><OnUpdate>EqLogin_OnUpdate(arg1);</OnUpdate></Scripts>
+	</Frame>
+	<!-- the order first: EqLogin adds to its highlight function -->
+	<Script file="EqLoginOrder.lua"/>
+	<Script file="EqLogin.lua"/>
+</Ui>
